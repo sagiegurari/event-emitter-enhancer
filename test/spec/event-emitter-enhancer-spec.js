@@ -1,7 +1,6 @@
 'use strict';
 
-const chai = require('chai');
-const assert = chai.assert;
+let assert;
 const EventEmitter = require('events').EventEmitter;
 const EventEmitterEnhancer = require('../../lib/event-emitter-enhancer');
 const funcs = require('funcs-js');
@@ -25,6 +24,12 @@ function removeValidation(removed, done) {
 }
 
 describe('event-emitter-enhancer', function () {
+    before(async function () {
+        ({
+            assert
+        } = await import('chai'));
+    });
+
     describe('extend', function () {
         it('predefined extended events.EventEmitter', function () {
             const EnhancedEventEmitter = EventEmitterEnhancer.EnhancedEventEmitter;

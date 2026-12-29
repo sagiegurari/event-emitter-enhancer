@@ -403,6 +403,11 @@ In order to use this library, just run the following npm install command:
 npm install --save event-emitter-enhancer
 ```
 
+This is a Node.js library; browser builds and browser support are not provided.
+CI tests Node.js 20 and 22. Development tooling requires Node.js 20.19 or later
+in the Node 20 series, or Node.js 22.13 or later in the Node 22 series.
+The public API remains unchanged.
+
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)
 
