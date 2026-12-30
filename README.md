@@ -403,8 +403,12 @@ In order to use this library, just run the following npm install command:
 npm install --save event-emitter-enhancer
 ```
 
+This is a Node.js library; browser builds and browser support are not provided.
+Node.js `^20.19.0 || ^22.13.0 || >=24` is required. CI tests Node.js 20,
+22, and 24. The public API remains unchanged.
+
 ## API Documentation
-See full docs at: [API Docs](docs/api.md)
+See full docs at: [API Docs](https://github.com/sagiegurari/event-emitter-enhancer/blob/master/docs/api.md)
 
 ## Contributing
 See [contributing guide](.github/CONTRIBUTING.md)
