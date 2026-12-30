@@ -1,5 +1,10 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CLICOLOR_FORCE: 1
 jobs:
@@ -9,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['20.x', '22.x']
+        node-version: ['20.19.0', '20.x', '22.13.0', '22.x', '24.0.0', '24.x']
     steps:
     - name: Checkout
       uses: actions/checkout@v7.0.1
@@ -21,7 +26,7 @@ jobs:
     - name: Install Dependencies
       run: npm ci
     - name: Run CI
-      run: npm test
+      run: npm run lint && npm test && npm run coverage && npm run docs
     - name: Coveralls
       if: matrix.node-version == '22.x' && github.event_name == 'push'
       uses: coverallsapp/github-action@v2.3.8

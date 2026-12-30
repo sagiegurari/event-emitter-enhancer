@@ -1,0 +1,24 @@
+name: CodeQL
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '30 3 * * 1'
+permissions:
+  contents: read
+  security-events: write
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4.39.7
+      with:
+        languages: javascript-typescript
+    - name: Analyze
+      uses: github/codeql-action/analyze@v4.39.7

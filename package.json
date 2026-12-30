@@ -7,13 +7,13 @@
     "email": "sagiegurari@gmail.com"
   },
   "license": "Apache-2.0",
-  "homepage": "http://github.com/sagiegurari/event-emitter-enhancer",
+  "homepage": "https://github.com/sagiegurari/event-emitter-enhancer",
   "repository": {
     "type": "git",
-    "url": "http://github.com/sagiegurari/event-emitter-enhancer.git"
+    "url": "https://github.com/sagiegurari/event-emitter-enhancer.git"
   },
   "bugs": {
-    "url": "http://github.com/sagiegurari/event-emitter-enhancer/issues"
+    "url": "https://github.com/sagiegurari/event-emitter-enhancer/issues"
   },
   "keywords": [
     "events",
@@ -34,12 +34,12 @@
     "jstest": "mocha --exit ./test/spec/**/*.js",
     "coverage": "nyc --reporter=html --reporter=text --reporter=lcovonly --check-coverage=true mocha --exit ./test/spec/**/*.js",
     "docs": "jsdoc2md lib/**/*.js > ./docs/api.md",
-    "test": "npm run clean && npm run format && npm run lint && npm run docs && npm run coverage",
-    "postpublish": "git fetch && git pull"
+    "test": "mocha --exit ./test/spec/**/*.js",
+    "prepublishOnly": "npm run lint && npm test"
   },
   "dependencies": {
-    "funcs-js": "^2.0.0",
-    "node-later": "^2.0.0"
+    "funcs-js": "^2.0.0 || ^3.0.0",
+    "node-later": "^2.0.0 || ^3.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -62,6 +62,15 @@
     "qified": "0.10.1",
     "mocha": {
       "strip-json-comments": "5.0.3"
-    }
-  }
+    },
+    "glob": "15.0.20",
+    "minimatch": "11.0.31"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "files": [
+    "index.js",
+    "lib/"
+  ]
 }
