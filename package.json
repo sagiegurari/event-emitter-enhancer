@@ -1,6 +1,6 @@
 {
   "name": "event-emitter-enhancer",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Enhances the Node.js EventEmitter with extra capabilities.",
   "author": {
     "name": "Sagie Gur-Ari",
