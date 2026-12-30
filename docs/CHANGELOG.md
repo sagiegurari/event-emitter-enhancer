@@ -1,6 +1,6 @@
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
-| 2026-12-30  | v3.0.0  | Breaking: require Node.js ^20.19.0, ^22.13.0, or >=24; restrict funcs-js and node-later to 2.x or 3.x. Modernize dependencies, CI, security checks, and npm trusted publishing; public API unchanged. |
+| 2026-12-30  | v3.0.0  | Breaking: require Node.js ^20.19.0, ^22.13.0, or >=24; support funcs-js and node-later 2.x/3.x (tested with funcs-js 3.0.0 and node-later 2.0.0). Upgrade js-beautify to 2.0.3; keep stylelint 17.16.0/stylelint-config-standard 40.0.0 because newer releases require Node ^22.22.2, ^24.15.0, or >=26. Modernize CI, security checks, and npm trusted publishing; public API unchanged. |
 | 2020-05-11  | v2.0.0  | Migrate to github actions and upgrade minimal node version |
 | 2019-12-06  | v1.1.0  | Support event parent parsing and emit #7 |
 | 2018-06-13  | v1.0.57 | Added typescript definition (#5 and #6) |
