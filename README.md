@@ -404,8 +404,7 @@ npm install --save event-emitter-enhancer
 ```
 
 This is a Node.js library; browser builds and browser support are not provided.
-Node.js `^20.19.0 || ^22.13.0 || >=24` is required. CI tests Node.js 20,
-22, and 24. The public API remains unchanged.
+Node.js >=22 is required. CI tests Node.js LTS and latest. The public API remains unchanged.
 
 ## API Documentation
 See full docs at: [API Docs](https://github.com/sagiegurari/event-emitter-enhancer/blob/master/docs/api.md)

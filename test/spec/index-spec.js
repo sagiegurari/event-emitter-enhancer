@@ -39,8 +39,8 @@ describe('Index Tests', function () {
     it('declares supported Node and internal dependency versions', function () {
         const metadata = require('../../package.json');
 
-        assert.strictEqual(metadata.engines.node, '^20.19.0 || ^22.13.0 || >=24');
-        assert.strictEqual(metadata.dependencies['funcs-js'], '^2.0.0 || ^3.0.0');
-        assert.strictEqual(metadata.dependencies['node-later'], '^2.0.0 || ^3.0.0');
+        assert.strictEqual(metadata.engines.node, '>=22');
+        assert.strictEqual(metadata.dependencies['funcs-js'], '^4.0.0');
+        assert.strictEqual(metadata.dependencies['node-later'], '^4.0.0');
     });
 });
