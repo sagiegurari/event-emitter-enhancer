@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['20.19.0', '20.x', '22.13.0', '22.x', '24.0.0', '24.x']
+        node-version: ['lts/*', 'latest']
     steps:
     - name: Checkout
       uses: actions/checkout@v7.0.1
@@ -31,7 +31,7 @@ jobs:
     - name: Run CI
       run: npm run lint && npm test && npm run coverage && npm run docs
     - name: Coveralls
-      if: matrix.node-version == '22.x' && github.event_name == 'push'
+      if: matrix.node-version == 'lts/*' && github.event_name == 'push'
       uses: coverallsapp/github-action@v2.3.8
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
